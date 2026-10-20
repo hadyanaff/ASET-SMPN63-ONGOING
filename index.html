@@ -1027,7 +1027,7 @@ function renderAssets(){
     if(ft&&a.name!==ft)return false;
     if(q&&!a.name.toLowerCase().includes(q)&&!a.tag.toLowerCase().includes(q)&&!a.user.toLowerCase().includes(q))return false;
     return true;
-  });
+  }).sort((a,b)=>b.id-a.id); // terbaru di atas, terlama di bawah
   document.getElementById('assets-tbody').innerHTML=filtered.map(a=>`<tr>
     <td style="font-size:11px;color:var(--text-muted);font-weight:600">${a.tag}</td>
     <td>${assetIconEl(a.name)}<span style="vertical-align:middle;font-weight:600">${a.name}</span></td>
